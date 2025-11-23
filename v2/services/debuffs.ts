@@ -113,9 +113,9 @@ export const DEBUFFS: Record<DebuffId, Debuff> = {
         description: "Opponent's Pawns cannot move two squares on their first move.",
         icon: ShortFuseIcon,
         canSelectPiece: () => true,
-        filterMoves: ({ moves, from: [_, from_x], piece }) => {
+        filterMoves: ({ moves, from: [from_y], piece }) => {
             if (piece.type !== PieceType.PAWN) return moves;
-            return moves.filter(([_, to_x]) => Math.abs(to_x - from_x) < 2);
+            return moves.filter(([to_y]) => Math.abs(to_y - from_y) < 2);
         },
     },
     [DebuffId.GHOSTING]: {
