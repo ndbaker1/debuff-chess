@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import type { Board, Move, Debuff, Coord } from './types';
+import type { Board, Move,  Coord } from './types';
 import { PlayerColor, DebuffId, PieceType } from './types';
 import { Chessboard } from './components/Chessboard';
 import { MoveHistory } from './components/MoveHistory';

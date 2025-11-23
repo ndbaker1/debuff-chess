@@ -77,18 +77,19 @@ export const Chessboard: React.FC<ChessboardProps> = ({ board, turn, onMove, val
                             return (
                                 <div
                                     key={`${row}-${col}`}
-                                    className={`aspect-square flex justify-center items-center relative transition-colors duration-200 
-                  ${isLightSquare ? 'bg-gray-600/40' : 'bg-gray-800/40'}
-                  ${disabled ? 'cursor-not-allowed' : (!historyPreview && 'cursor-pointer')}
-                  ${isSelected ? 'bg-cyan-400/50' : ''}`}
+                                    className={`aspect-square flex justify-center items-center relative transition-colors duration-200
+                                        ${isLightSquare ? 'bg-gray-600/40' : 'bg-gray-800/40'}
+                                        ${disabled ? 'cursor-not-allowed' : (!historyPreview && 'cursor-pointer')}
+                                        ${isSelected ? 'bg-cyan-400/50 border-rouned' : ''}
+                                        ${isPossibleMove ? 'hover:bg-cyan-400/10' : ''}`}
                                     onClick={() => handleSquareClick(row, col)}
                                 >
                                     <div className="w-full h-full p-1">
                                         {renderPiece(piece)}
                                     </div>
                                     {isPossibleMove && !historyPreview && (
-                                        <div className="absolute inset-0 flex items-center justify-center">
-                                            <div className="w-1/4 h-1/4 rounded-full bg-cyan-400/50 cyan-glow"></div>
+                                        <div className="absolute inset-0 flex items-center justify-center rounded">
+                                            <div className="w-1/4 h-1/4 rounded-full bg-cyan-400/50 cyan-glow" />
                                         </div>
                                     )}
                                 </div>
