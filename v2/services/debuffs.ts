@@ -124,7 +124,7 @@ export const DEBUFFS: Record<DebuffId, Debuff> = {
         icon: GhostingIcon,
         canSelectPiece: () => true,
         filterMoves: ({ moves }) => {
-            return moves.filter(([_, x]) => [3, 4].includes(x));
+            return moves.filter(([_, x]) => ![3, 4].includes(x));
         },
     },
 };
