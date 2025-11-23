@@ -6,6 +6,7 @@ import {
     WhitePawn, WhiteRook, WhiteKnight, WhiteBishop, WhiteQueen, WhiteKing,
     BlackPawn, BlackRook, BlackKnight, BlackBishop, BlackQueen, BlackKing,
 } from './Icons';
+import { BugOff } from 'lucide-react';
 import { CornerBox } from './CornerBox';
 
 interface ChessboardProps {
@@ -77,7 +78,7 @@ export const Chessboard: React.FC<ChessboardProps> = ({ board, turn, onMove, val
                             return (
                                 <div
                                     key={`${row}-${col}`}
-                                    className={`aspect-square flex justify-center items-center relative transition-colors duration-200
+                                    className={`group aspect-square flex justify-center items-center relative transition-colors duration-200
                                         ${isLightSquare ? 'bg-gray-600/40' : 'bg-gray-800/40'}
                                         ${disabled ? 'cursor-not-allowed' : (!historyPreview && 'cursor-pointer')}
                                         ${isSelected ? 'bg-cyan-400/50 border-rouned' : ''}
@@ -89,7 +90,11 @@ export const Chessboard: React.FC<ChessboardProps> = ({ board, turn, onMove, val
                                     </div>
                                     {isPossibleMove && !historyPreview && (
                                         <div className="absolute inset-0 flex items-center justify-center rounded">
-                                            <div className="w-1/4 h-1/4 rounded-full bg-cyan-400/50 cyan-glow" />
+                                            {piece && piece.color !== turn ? (
+                                                <BugOff strokeWidth={0.8} className="w-3/5 h-3/5 opacity-40 red-glow stroke-red-500 group-hover:opacity-100 transition-all duration-200" />
+                                            ) : (
+                                                <div className="w-1/4 h-1/4 rounded-full bg-cyan-400/50 cyan-glow" />
+                                            )}
                                         </div>
                                     )}
                                 </div>
