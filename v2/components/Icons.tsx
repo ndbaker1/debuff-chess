@@ -1,5 +1,19 @@
 
 import React from 'react';
+import {
+  ShieldOff,
+  ShieldX,
+  Snowflake,
+  Minus,
+  Lock,
+  Shield,
+  UserX,
+  UserMinus,
+  Crown,
+  Bomb,
+  EyeOff,
+  Ban,
+} from 'lucide-react';
 
 // Base piece component to create the glitch effect
 const GlitchPiece: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -47,70 +61,44 @@ export const KingLogo = ({ className, style }: { className?: string, style?: Rea
 );
 
 export const SlowedIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14H9V8h2v6h2v2zm-2-8V6h2v2h-2z" />
-    </svg>
+    <ShieldOff className={className} />
 );
 
 export const WeakenedIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35zM7.5 5C5.52 5 4 6.52 4 8.5c0 2.73 2.5 5.14 7 8.89l1 1 1-1c4.5-3.75 7-6.16 7-8.89 0-1.98-1.52-3.5-3.5-3.5-1.54 0-2.94.99-3.5 2.37h-2C9.44 5.99 8.04 5 6.5 5z" />
-    </svg>
+    <ShieldOff className={className} />
 );
 
 export const CorruptedIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z" />
-    </svg>
+    <ShieldX className={className} />
 );
 
 export const FrozenIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M19 11h-4.28l1.42-1.42c.39-.39.39-1.02 0-1.41a.996.996 0 00-1.41 0L12 10.95 9.21 8.17c-.39-.39-1.02-.39-1.41 0a.996.996 0 000 1.41L9.28 11H5c-.55 0-1 .45-1 1s.45 1 1 1h4.28l-1.42 1.42c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0L12 13.05l2.79 2.79c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41L14.72 13H19c.55 0 1-.45 1-1s-.45-1-1-1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
-    </svg>
+    <Snowflake className={className} />
 );
 export const LimitedIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm-2-4V8h2v4h-2zm1-6c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm0 6h.01v.01H12V12zM15 11h-2v2h2v-2zm0-4h-2v2h2V7zM9 11H7v2h2v-2zm0-4H7v2h2V7z" />
-    </svg>
+    <Minus className={className} />
 );
 export const ShackledIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M17 7h-4v2h4c1.65 0 3 1.35 3 3s-1.35 3-3 3h-4v2h4c2.76 0 5-2.24 5-5s-2.24-5-5-5zm-6 8H7c-1.65 0-3-1.35-3-3s1.35-3 3-3h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-2zm-3-4h6v2H8v-2z" />
-    </svg>
+    <Lock className={className} />
 );
 export const PacifistIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12.28 18.27L5.41 11.4c-.78-.78-.78-2.05 0-2.83l.03-.03c.78-.78 2.05-.78 2.83 0l1.18 1.18L12 12.28l4.55-4.55 1.18-1.18c.78-.78 2.05-.78 2.83 0l.03.03c.78.78.78 2.05 0 2.83L13.7 18.27c-.39.39-1.02.39-1.42 0zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
-    </svg>
+    <Shield className={className} />
 );
 export const CowardiceIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14.5 6.5c0-1.66-1.34-3-3-3s-3 1.34-3 3 1.34 3 3 3 3-1.34 3-3zM8.5 11h-3V9h3v2zm9-2h-3v2h3V9zm-5 10.5c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM12 13c-2.42 0-4.5 1.72-4.95 4H4v-2.38c0-1.99 1.62-3.62 3.61-3.62h.78c.31-.72.76-1.39 1.32-1.95L8.5 8.08V7.5c0-.83.67-1.5 1.5-1.5h.09c.67.67 1.58 1 2.5 1s1.83-.33 2.5-1h.09c.83 0 1.5.67 1.5 1.5v.58l-1.21 1.07c.56.56 1.01 1.23 1.32 1.95h.78c1.99 0 3.61 1.63 3.61 3.62V17h-3.05c-.45-2.28-2.53-4-4.95-4z" />
-    </svg>
+    <UserX className={className} />
 );
 export const IsolatedIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm6-6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm-12 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
-    </svg>
+    <UserMinus className={className} />
 );
 export const NobilityLockIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 10c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM6 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm12 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm-3-6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm-6 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 18c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm6 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
-    </svg>
+    <Crown className={className} />
 );
 export const BackRankJailIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M4 4h16v2H4V4zm0 4h16v2H4V8zm0 4h16v2H4v-2zm0 4h16v2H4v-2zm0 4h16v2H4v-2z" />
-    </svg>
+    <Ban className={className} />
 );
 export const ShortFuseIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-5H8l4-4 4 4h-3v5h-2z" />
-    </svg>
+    <Bomb className={className} />
 );
 export const GhostingIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2-9h4v2h-4v-2zm-2 4h8v2H8v-2z" />
-    </svg>
+    <EyeOff className={className} />
 );
