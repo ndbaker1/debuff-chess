@@ -6,34 +6,34 @@ export enum PieceType {
     BISHOP = 'b',
     ROOK = 'r',
     QUEEN = 'q',
-    KING = 'k'
+    KING = 'k',
 }
 
 export enum PlayerColor {
     WHITE = 'w',
-    BLACK = 'b'
+    BLACK = 'b',
 }
 
 export interface Piece {
-  type: PieceType;
-  color: PlayerColor;
+    type: PieceType;
+    color: PlayerColor;
 }
 
 export type Square = Piece | null;
 export type Board = Square[][];
+export type Coord = [number, number];
 
 export interface Move {
-  from: [number, number];
-  to: [number, number];
-  piece: Piece;
-  notation: string;
-  boardBefore: Board;
-  activeDebuff: DebuffId;
+    from: Coord;
+    to: Coord;
+    piece: Piece;
+    notation: string;
+    boardBefore: Board;
+    activeDebuff: DebuffId;
 }
 
 export enum DebuffId {
     NONE = 'NONE',
-    SLOWED = 'SLOWED',
     WEAKENED = 'WEAKENED',
     CORRUPTED = 'CORRUPTED',
     // New Debuffs
@@ -50,15 +50,14 @@ export enum DebuffId {
 }
 
 export interface DebuffSelectionOptions {
-    from: [number, number];
-    selectedSquare: [number, number] | null;
+    from: Coord;
+    to: Coord;
 }
 
-export interface Debuff {
-    id: DebuffId;
-    name: string;
-    description: string;
-    icon: React.ComponentType<{ className?: string }>;
-    canSelectPiece: (piece: Piece, options: DebuffSelectionOptions, board: Board) => boolean;
-    filterMoves: (moves: { to: [number, number] }[], from: [number, number], board: Board, piece: Piece) => { to: [number, number] }[];
+export class Debuff {
+    name?: string;
+    description?: string;
+    icon?: React.ComponentType<{ className?: string }>;
+    canSelectPiece?: (_: { piece: Piece, from: Coord, board: Board }) => boolean;
+    filterMoves?: (_: { moves: Coord[], from: Coord, board: Board, piece: Piece }) => Coord[];
 }
