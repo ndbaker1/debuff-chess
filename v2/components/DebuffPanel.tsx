@@ -1,15 +1,15 @@
 
 import React from 'react';
-import type { Debuff, DebuffId, Move, PlayerColor } from '../types';
+import type { Debuff, Move, PlayerColor } from '../types';
 import { CornerBox } from './CornerBox';
 import { GamePhase, GameMode } from '../App';
-import { DEBUFFS } from '@/services/debuffs';
+import { DebuffList, DEBUFFS } from '@/services/debuffs';
 
 interface DebuffPanelProps {
     activeDebuff: Debuff | null;
     isDebuffOnMe: boolean;
     previewedMove?: Move | null;
-    debuffs: [DebuffId, Debuff][];
+    debuffs: DebuffList;
     turn: PlayerColor;
     gamePhase: GamePhase;
     gameMode: GameMode;

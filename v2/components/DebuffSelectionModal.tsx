@@ -1,11 +1,12 @@
 
 
 import React from 'react';
-import type { Debuff, PlayerColor, DebuffId } from '../types';
+import type { PlayerColor, DebuffId } from '../types';
 import { CornerBox } from './CornerBox';
+import { DebuffList } from '@/services/debuffs';
 
 interface DebuffSelectionModalProps {
-    debuffs: [DebuffId, Debuff][];
+    debuffs: DebuffList;
     onSelectDebuff: (debuffId: DebuffId) => void;
     opponentColor: PlayerColor;
 }

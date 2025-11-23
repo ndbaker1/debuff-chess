@@ -129,4 +129,5 @@ export const DEBUFFS: Record<DebuffId, Debuff> = {
     },
 };
 
-export const DEBUFF_LIST = Object.entries(DEBUFFS).filter(([id]) => id !== DebuffId.NONE) as [DebuffId, Debuff][];
+export type DebuffList = [DebuffId, Debuff][];
+export const DEBUFF_LIST = Object.entries(DEBUFFS) as DebuffList;

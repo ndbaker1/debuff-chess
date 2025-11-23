@@ -12,7 +12,7 @@ import { MultiplayerModal } from './components/MultiplayerModal';
 import { DebuffSelectionModal } from './components/DebuffSelectionModal';
 import { CornerBox } from './components/CornerBox';
 import { MainMenu } from './components/MainMenu';
-import { DEBUFF_LIST, DEBUFFS } from './services/debuffs';
+import { DEBUFF_LIST, DebuffList, DEBUFFS } from './services/debuffs';
 
 export enum GameMode {
     LOCAL = 'LOCAL',
@@ -43,7 +43,7 @@ const App: React.FC = () => {
     });
     const [winner, setWinner] = useState<PlayerColor>();
     const [showDebuffModal, setShowDebuffModal] = useState(false);
-    const [debuffChoices, setDebuffChoices] = useState<[DebuffId, Debuff][]>([]);
+    const [debuffChoices, setDebuffChoices] = useState<DebuffList>([]);
 
     const [gameMode, setGameMode] = useState<GameMode>(GameMode.LOCAL);
     const [playerColorP2P, setPlayerColorP2P] = useState<PlayerColor | null>(null);
@@ -147,8 +147,12 @@ const App: React.FC = () => {
         }
 
         if (!fromPeer) {
-            const shuffled = [...DEBUFF_LIST].sort(() => 0.5 - Math.random());
-            setDebuffChoices(shuffled.slice(0, 3));
+            setDebuffChoices(
+                DEBUFF_LIST
+                    .filter(([id]) => id != DebuffId.NONE)
+                    .sort(() => 0.5 - Math.random())
+                    .slice(0, 3)
+            );
             setShowDebuffModal(true);
             setGamePhase(GamePhase.SELECTING_DEBUFF);
         }
